@@ -80,10 +80,14 @@ GetTotalSteps(program1, initialPosition);
 - Finde die Gruppe mit den Feldern, die am weitesten weg sind
 - Zähle die Steps, die der Roboter geht.
 */
-static void RearrangeProgram()
+static string RearrangeProgram(string program, string order)
 {
-    
+    string newProgram = new string(program.OrderBy(v => order.IndexOf(v)).ToArray());
+    return newProgram;
 }
+
+string program2 = RearrangeProgram(program1, "rvbgyo");
+GetTotalSteps(program2, initialPosition);
 
 
 
