@@ -1,6 +1,7 @@
 ﻿Console.WriteLine("Hello, World!");
 
-string input = @".........................................#..#...........................#.......#..................#................................#...........................#......................................#............#..........#....#................................#.........#..........
+string input = @".........................................#..#...........................#.......#..................#................................#........
+...................#......................................#............#..........#....#................................#.........#..........
 ......................................#.....#..................................#.......................#..........................#..........
 #....#..#.....#..............................................#...............................#......#...............#....................#...
 .........................#...............#...#...............#.......##...#................#....#...........#.....................#.....#....
@@ -144,5 +145,27 @@ string input = @".........................................#..#..................
 // Aufgabe 1: Finde heraus, wie viele Squares die Karte enthält
 
 /** Lösungs Idee:
-- Aus dem String ein 2 dimensionales Array erstellen
+- Aus dem input ,achen wir ein array, dass die einzelnen Zeilen enthält
+- Wir gehen dann durch jede Zeile durch
+- Wir merken uns an welcher stelle (index) des strings ein Baum steht
+- Dann gucken wir wann der nächste Baum kommt
+- Wir zählen die schritte zwischen den beiden bäumen
+- Schauen und dann die Zeile mit der nummer, die diesem Abstand entspricht an
+- Wenn an den selben indexen in dieser Zeile auch die beiden bäume stehen, dann ist es ein sqaure
+- Wir müssen darauf achten, das jeder Baum mit jedem verglichen wird.
 */
+
+string[] lines = input.Split(Environment.NewLine);
+char[,] grid = new char[lines.Length, lines[0].Length];
+// foreach(string s in lines)
+// {
+//     Console.WriteLine(s);
+// }
+for(int row = 0; row < lines.Length; row++)
+{
+    for(int col = 0; col < lines[0].Length; col++)
+    {
+        grid[row,col] = lines[row][col];
+        Console.WriteLine(grid[row,col]);
+    }
+}
